@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عجيل الصديق | Ogeel Elsiddig</title>
+<meta name="description" content="عجيل الصديق — مبرمج تطبيقات سطح مكتب (WinForms / C#) ومصمم قوالب Notion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #0C5B4C;
+    --emerald-dark: #084238;
+    --amber: #E8A33D;
+    --paper: #FAF7F2;
+    --ink: #1E2A26;
+    --muted: #5C6B66;
+    --card: #FFFFFF;
+    --border: #E7E0D4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 20px 56px;
+  }
+  .avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: var(--amber); color: var(--emerald-dark);
+    font-size: 56px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    border: 4px solid rgba(255,255,255,.35);
+  }
+  .hero h1 { font-size: 34px; font-weight: 800; }
+  .hero .latin { font-size: 15px; opacity: .8; letter-spacing: 1px; margin-top: 2px; }
+  .hero .tagline { font-size: 18px; margin-top: 14px; font-weight: 600; }
+  .hero .loc { font-size: 14px; opacity: .85; margin-top: 6px; }
+  .hero .cta { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 26px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-light { background: #fff; color: var(--emerald-dark); }
+  .btn-outline { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+
+  /* Sections */
+  section { padding: 48px 0 8px; }
+  section h2 {
+    font-size: 24px; font-weight: 800; color: var(--emerald);
+    margin-bottom: 6px;
+  }
+  section h2::after {
+    content: ""; display: block; width: 48px; height: 4px;
+    background: var(--amber); border-radius: 2px; margin-top: 8px;
+  }
+  section p.lead { color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  /* Skills */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .chip {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card .icon { font-size: 30px; }
+  .card h3 { font-size: 19px; font-weight: 800; }
+  .card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .card .meta { font-size: 13px; color: var(--emerald); font-weight: 700; }
+  .card a.link {
+    color: var(--emerald); font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  .card a.link:hover { text-decoration: underline; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
+  .service {
+    background: var(--emerald); color: #fff; border-radius: 16px; padding: 24px;
+  }
+  .service h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .service p { font-size: 15px; opacity: .9; }
+  .available {
+    margin-top: 22px; background: #FFF4DE; border: 1px solid #F3D9A4;
+    color: #7A5410; border-radius: 12px; padding: 14px 20px;
+    font-weight: 700; text-align: center;
+  }
+
+  /* Contact */
+  .contact-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; margin-top: 22px; text-align: center;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 18px; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 14px;
+    padding: 40px 20px 48px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="avatar">ع</div>
+    <h1>عجيل الصديق</h1>
+    <div class="latin">OGEEL ELSIDDIG</div>
+    <p class="tagline">مبرمج تطبيقات سطح مكتب &nbsp;•&nbsp; مصمم قوالب Notion</p>
+    <p class="loc">السودان</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#projects">مشاريعي</a>
+      <a class="btn btn-outline" href="https://github.com/ogeelelsiddig" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2>نبذة عني</h2>
+    <p class="lead">أبني تطبيقات سطح مكتب عملية بلغة C# وإطار WinForms، وأصمم قوالب Notion تساعد الناس على التنظيم والحفظ والإنجاز. أؤمن بأن الأداة الجيدة هي البسيطة التي تعمل كل يوم، لذلك أركز على الوضوح والجودة قبل كثرة المزايا.</p>
+    <div class="chips">
+      <span class="chip">C#</span>
+      <span class="chip">WinForms</span>
+      <span class="chip">.NET 10</span>
+      <span class="chip">SQL Server</span>
+      <span class="chip">Entity Framework Core</span>
+      <span class="chip">Notion</span>
+      <span class="chip">تصميم قوالب</span>
+      <span class="chip">عربي / إنجليزي</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>مشاريعي</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>Enterprise Starter Kit</h3>
+        <p>قالب انطلاق لتطبيقات WinForms المؤسسية: معمارية طبقية، صلاحيات، ثيمات، ودعم عربي/إنجليزي مع RTL.</p>
+        <div class="meta">C# • .NET 10 • WinForms • مفتوح المصدر</div>
+        <a class="link" href="https://github.com/ogeelelsiddig/enterprise-starter-kit" target="_blank" rel="noopener">عرض على GitHub ←</a>
+      </div>
+      <div class="card">
+        <div class="icon">🗓️</div>
+        <h3>مخططي 2027</h3>
+        <p>قالب Notion للتخطيط السنوي الكامل: أهداف، مهام، عادات، مالية، مشاريع، وتخطيط رمضان — نظامك الكامل لعام 2027.</p>
+        <div class="meta">Notion • $10 • يُطلق يناير 2027</div>
+      </div>
+      <div class="card">
+        <div class="icon">📜</div>
+        <h3>الأربعون النووية</h3>
+        <p>قالب Notion لحفظ الأحاديث الأربعين النووية، مع مراجعة متباعدة واختبارات وتتبع مستوى الإتقان.</p>
+        <div class="meta">Notion • حفظ ومراجعة</div>
+      </div>
+      <div class="card">
+        <div class="icon">🧭</div>
+        <h3>NPS V.1</h3>
+        <p>نظام حياة متكامل في Notion: روتين يومي، عادات، تتبع وقت، مشاريع وأهداف من اليوم إلى السنة.</p>
+        <div class="meta">Notion • نظام حياة</div>
+        <a class="link" href="https://ogeelelsiddig.notion.site/NPS-V-1-6e5e1cdac8fb4503aaf11ab11f896a36" target="_blank" rel="noopener">عرض القالب ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>خدماتي</h2>
+    <div class="services">
+      <div class="service">
+        <h3>💻 تطوير تطبيقات سطح مكتب</h3>
+        <p>تطبيقات WinForms مخصصة لإدارة البيانات والصلاحيات والتقارير، تعمل دون إنترنت.</p>
+      </div>
+      <div class="service">
+        <h3>📋 تصميم قوالب Notion</h3>
+        <p>قوالب تخطيط ودراسة وإنتاجية مصممة بعناية، جاهزة للاستخدام من أول يوم.</p>
+      </div>
+    </div>
+    <div class="available">✅ متاح للعمل الحر — تواصل معي لمناقشة مشروعك</div>
+  </section>
+
+  <section id="contact">
+    <h2>تواصل معي</h2>
+    <div class="contact-box">
+      <p>للطلبات والاستفسارات، تابع أعمالي على GitHub أو راسلني مباشرة.</p>
+      <a class="btn btn-light" style="background: var(--emerald); color: #fff;" href="https://github.com/ogeelelsiddig" target="_blank" rel="noopener">GitHub — ogeelelsiddig</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 عجيل الصديق — صُنع بشغف في السودان
+</footer>
+
+</body>
+</html>
