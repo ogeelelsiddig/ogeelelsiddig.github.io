@@ -1,6 +1,7 @@
 // ============================================================
 // main.js — موقع عقيل الصديق
-// سلوكيات بسيطة فقط: سنة التذييل، تمرير ناعم، ظهور البطاقات.
+// سلوكيات بسيطة فقط: سنة التذييل، تمرير ناعم، ظهور البطاقات،
+// ظل شريط التنقل، وإغلاق قائمة الجوال بعد اختيار رابط.
 // ============================================================
 
 (function () {
@@ -12,10 +13,16 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // تمرير ناعم لروابط الأقسام (مثل: مشاريعي)
+  // تمرير ناعم لروابط الأقسام (مثل: مشاريعي) — و"#" تعود للأعلى
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (event) {
-      var target = document.querySelector(link.getAttribute('href'));
+      var hash = link.getAttribute('href');
+      if (hash === '#') {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      var target = document.querySelector(hash);
       if (target) {
         event.preventDefault();
         target.scrollIntoView({ behavior: 'smooth' });
@@ -37,5 +44,28 @@
     revealItems.forEach(function (item) { observer.observe(item); });
   } else {
     revealItems.forEach(function (item) { item.classList.add('visible'); });
+  }
+
+  // ظل شريط التنقل عند التمرير للأسفل
+  var nav = document.getElementById('mainNav');
+  if (nav) {
+    var onScroll = function () {
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // إغلاق قائمة الجوال بعد اختيار رابط منها
+  var menu = document.getElementById('navMenu');
+  if (menu && typeof bootstrap !== 'undefined') {
+    menu.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (menu.classList.contains('show')) {
+          var collapse = bootstrap.Collapse.getInstance(menu) || new bootstrap.Collapse(menu);
+          collapse.hide();
+        }
+      });
+    });
   }
 })();

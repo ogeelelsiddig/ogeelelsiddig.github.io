@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عقيل الصديق | Ogeel Elsiddig</title>
 <meta name="description" content="عقيل الصديق — مبرمج تطبيقات سطح مكتب (WinForms / C#) ومصمم قوالب Notion.">
+<meta name="theme-color" content="#0C5B4C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عقيل الصديق | Ogeel Elsiddig">
+<meta property="og:description" content="مبرمج تطبيقات سطح مكتب (WinForms / C#) ومصمم قوالب Notion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,17 +17,40 @@
 <!-- أنماط الموقع (بعد Bootstrap لتتقدّم عليها) -->
 <link href="css/style.css" rel="stylesheet">
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -40%" tabindex="0">
+
+<!-- شريط التنقل -->
+<nav id="mainNav" class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="brand-mark">ع</span>
+      عقيل الصديق
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="القائمة">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about">نبذة عني</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">مشاريعي</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">خدماتي</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل معي</a></li>
+      </ul>
+      <a class="btn btn-emerald rounded-pill btn-sm ms-lg-3" href="https://wa.me/249916676250" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+</nav>
 
 <!-- الواجهة -->
 <header class="hero">
   <div class="wrap">
+    <div class="hero-status"><span class="dot"></span> متاح للعمل الحر</div>
     <div class="avatar">ع</div>
     <h1>عقيل الصديق</h1>
     <div class="latin">OGEEL ELSIDDIG</div>
     <p class="tagline">مبرمج تطبيقات سطح مكتب &nbsp;•&nbsp; مصمم قوالب Notion</p>
     <p class="loc">السودان</p>
-    <div class="cta">
+    <div class="cta d-grid gap-2 d-sm-flex justify-content-sm-center">
       <a class="btn btn-light rounded-pill btn-lift" href="#projects">مشاريعي</a>
       <a class="btn btn-outline-light rounded-pill btn-lift" href="https://wa.me/249916676250" target="_blank" rel="noopener">واتساب</a>
       <a class="btn btn-outline-light rounded-pill btn-lift" href="https://github.com/ogeelelsiddig" target="_blank" rel="noopener">GitHub</a>
@@ -35,6 +62,7 @@
 
   <!-- نبذة -->
   <section id="about">
+    <span class="eyebrow">من أنا</span>
     <h2>نبذة عني</h2>
     <p class="lead">أبني تطبيقات سطح مكتب عملية بلغة C# وإطار WinForms، وأصمم قوالب Notion تساعد الناس على التنظيم والحفظ والإنجاز. أؤمن بأن الأداة الجيدة هي البسيطة التي تعمل كل يوم، لذلك أركز على الوضوح والجودة قبل كثرة المزايا.</p>
     <div class="chips">
@@ -51,8 +79,9 @@
 
   <!-- المشاريع -->
   <section id="projects">
+    <span class="eyebrow">أعمالي</span>
     <h2>مشاريعي</h2>
-    <div class="row g-3 mt-1">
+    <div class="row g-3 g-lg-4 mt-1">
       <div class="col-12 col-md-6">
         <div class="project-card h-100 reveal">
           <div class="icon">🖥️</div>
@@ -92,8 +121,9 @@
 
   <!-- الخدمات -->
   <section id="services">
+    <span class="eyebrow">ماذا أقدم</span>
     <h2>خدماتي</h2>
-    <div class="row g-3 mt-1">
+    <div class="row g-3 g-lg-4 mt-1">
       <div class="col-12 col-md-6">
         <div class="service h-100 reveal">
           <h3>💻 تطوير تطبيقات سطح مكتب</h3>
@@ -112,10 +142,11 @@
 
   <!-- التواصل -->
   <section id="contact">
+    <span class="eyebrow">لنعمل معاً</span>
     <h2>تواصل معي</h2>
     <div class="contact-box">
       <p>للطلبات والاستفسارات، راسلني على واتساب أو تابع أعمالي على GitHub.</p>
-      <div class="contact-actions">
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
         <a class="btn btn-emerald rounded-pill btn-lift" href="https://wa.me/249916676250" target="_blank" rel="noopener">واتساب — +249 91 667 6250</a>
         <a class="btn btn-emerald rounded-pill btn-lift" href="https://github.com/ogeelelsiddig" target="_blank" rel="noopener">GitHub — ogeelelsiddig</a>
       </div>
