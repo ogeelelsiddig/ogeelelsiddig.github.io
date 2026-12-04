@@ -1,0 +1,187 @@
+/* ============================================================
+   ملف الأنماط — موقع عقيل الصديق
+   يُحمَّل بعد Bootstrap (bootstrap.rtl.min.css) في index.html،
+   فالقواعد هنا تتقدّم على قواعد Bootstrap عند التعارض.
+   هوية الموقع: أخضر زمردي + كهرماني، خط Cairo، RTL.
+   ============================================================ */
+
+:root {
+  --emerald: #0C5B4C;
+  --emerald-dark: #084238;
+  --amber: #E8A33D;
+  --paper: #FAF7F2;
+  --ink: #1E2A26;
+  --muted: #5C6B66;
+  --card: #FFFFFF;
+  --border: #E7E0D4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* إلغاء هوامش Bootstrap الافتراضية للعناوين والفقرات
+   للحفاظ على تباعد التصميم الأصلي. */
+h1, h2, h3, h4, h5, h6, p { margin-bottom: 0; }
+
+body {
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- أزرار Bootstrap بألوان الهوية ---------- */
+.btn {
+  --bs-btn-padding-y: 10px;
+  --bs-btn-padding-x: 26px;
+  --bs-btn-font-size: 15px;
+  --bs-btn-font-weight: 700;
+  border-radius: 999px;
+}
+
+/* زر أبيض (هوية الموقع: خلفية بيضاء ونص زمردي داكن) */
+.btn-light {
+  --bs-btn-color: var(--emerald-dark);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: var(--emerald-dark);
+  --bs-btn-hover-bg: #eef3f1;
+  --bs-btn-hover-border-color: #eef3f1;
+  --bs-btn-active-color: var(--emerald-dark);
+  --bs-btn-active-bg: #e2ebe8;
+  --bs-btn-active-border-color: #e2ebe8;
+}
+
+/* زر بإطار أبيض */
+.btn-outline-light {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255, 255, 255, .7);
+  --bs-btn-border-width: 2px;
+  --bs-btn-hover-color: var(--emerald-dark);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: var(--emerald-dark);
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: #fff;
+}
+
+/* زر زمردي (أزرار التواصل) */
+.btn-emerald {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--emerald);
+  --bs-btn-border-color: var(--emerald);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--emerald-dark);
+  --bs-btn-hover-border-color: var(--emerald-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--emerald-dark);
+  --bs-btn-active-border-color: var(--emerald-dark);
+}
+
+/* رفع خفيف عند مرور المؤشر */
+.btn-lift { transition: transform .15s ease, box-shadow .15s ease; }
+.btn-lift:hover { transform: translateY(-2px); }
+
+/* ---------- الواجهة ---------- */
+header.hero {
+  background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 64px 20px 56px;
+}
+
+.avatar {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--amber); color: var(--emerald-dark);
+  font-size: 56px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  border: 4px solid rgba(255, 255, 255, .35);
+}
+
+.hero h1 { font-size: 34px; font-weight: 800; }
+.hero .latin { font-size: 15px; opacity: .8; letter-spacing: 1px; margin-top: 2px; }
+.hero .tagline { font-size: 18px; margin-top: 14px; font-weight: 600; }
+.hero .loc { font-size: 14px; opacity: .85; margin-top: 6px; }
+.hero .cta { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- الأقسام ---------- */
+section { padding: 48px 0 8px; }
+
+section h2 {
+  font-size: 24px; font-weight: 800; color: var(--emerald);
+  margin-bottom: 6px;
+}
+
+section h2::after {
+  content: ""; display: block; width: 48px; height: 4px;
+  background: var(--amber); border-radius: 2px; margin-top: 8px;
+}
+
+section p.lead { color: var(--muted); font-size: 17px; max-width: 640px; }
+
+/* ---------- المهارات ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.chip {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+}
+
+/* ---------- المشاريع ---------- */
+/* التخطيط عبر شبكة Bootstrap (row / col-md-6 في index.html) */
+.project-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.project-card .icon { font-size: 30px; }
+.project-card h3 { font-size: 19px; font-weight: 800; }
+.project-card p { color: var(--muted); font-size: 15px; flex: 1; }
+.project-card .meta { font-size: 13px; color: var(--emerald); font-weight: 700; }
+
+.project-card a.link {
+  color: var(--emerald); font-weight: 700; font-size: 14px; text-decoration: none;
+}
+
+.project-card a.link:hover { text-decoration: underline; }
+
+/* ---------- الخدمات ---------- */
+.service {
+  background: var(--emerald); color: #fff; border-radius: 16px; padding: 24px;
+}
+
+.service h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.service p { font-size: 15px; opacity: .9; }
+
+.available {
+  margin-top: 22px; background: #FFF4DE; border: 1px solid #F3D9A4;
+  color: #7A5410; border-radius: 12px; padding: 14px 20px;
+  font-weight: 700; text-align: center;
+}
+
+/* ---------- التواصل ---------- */
+.contact-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; margin-top: 22px; text-align: center;
+}
+
+.contact-box p { color: var(--muted); margin-bottom: 18px; }
+
+.contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- التذييل ---------- */
+footer {
+  text-align: center; color: var(--muted); font-size: 14px;
+  padding: 40px 20px 48px;
+}
+
+/* ---------- ظهور البطاقات عند التمرير (يفعّلها main.js) ---------- */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
